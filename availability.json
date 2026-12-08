@@ -1,7 +1,1 @@
-{
-  "generated_at": "2026-12-08T10:00:00+01:00",
-  "events": [
-    { "start": "2026-12-09T07:45:00+01:00", "end": "2026-12-09T08:30:00+01:00", "title": "Mathematik", "source": "Webuntis", "busy": true },
-    { "start": "2026-12-09T10:00:00+01:00", "end": "2026-12-09T11:00:00+01:00", "title": "Schicht Lager", "source": "Work", "busy": true }
-  ]
-}
+{"generated_at":"2026-12-08T12:00:00+01:00","events":[{"start":"2026-12-09T09:00:00+01:00","end":"2026-12-09T10:00:00+01:00","title":"Test-Event","source":"Webuntis","busy":true}]}
