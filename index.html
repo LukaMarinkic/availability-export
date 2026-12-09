@@ -15,8 +15,6 @@
     --busy: #ef4444;
     --free: #22c55e;
     --border: #e2e8f0;
-    --webuntis: #3b82f6;
-    --work: #a855f7;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -69,19 +67,15 @@
     border-radius: 12px;
     padding: 14px 16px;
     margin-bottom: 10px;
-    display: flex; flex-direction: column; gap: 8px;
     box-shadow: 0 1px 2px rgba(0,0,0,0.04);
   }
   .event-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .event-title { font-weight: 700; font-size: 1rem; }
-  .event-time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; }
+  .event-time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1rem; }
+  .event-busy { font-size: 0.9rem; font-weight: 600; }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; }
   .tag { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.04em; color: #fff; }
   .tag.busy { background: var(--busy); }
   .tag.free { background: var(--free); }
-  .tag.source { background: var(--muted); }
-  .source-webuntis { background: var(--webuntis); }
-  .source-work { background: var(--work); }
   .filter-bar {
     display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap;
   }
@@ -117,7 +111,7 @@
   <div class="empty" id="empty" style="display:none;">Keine Einträge gefunden.</div>
 </main>
 <footer>
-  Automatisch aktualisiert stündlich · Quelle: Google Calendar (Webuntis + Schicht)
+  Automatisch aktualisiert stündlich · Nur Zeit, kein Inhalt
 </footer>
 
 <script>
@@ -178,17 +172,12 @@ function render(filter) {
       card.className = "event-card";
       const startT = formatTime(ev.start);
       const endT = formatTime(ev.end);
-      const sourceCls = "source-" + (ev.source || "").toLowerCase().replace(/\s+/g, "-");
       card.innerHTML = `
         <div class="event-row">
-          <div class="event-title">${escapeHtml(ev.title || "(ohne Titel)")}</div>
+          <div class="event-time">${startT} – ${endT}</div>
           <div class="tags">
-            <span class="tag source ${sourceCls}">${escapeHtml(ev.source || "–")}</span>
             <span class="tag ${ev.busy ? "busy" : "free"}">${ev.busy ? "Beschäftigt" : "Frei"}</span>
           </div>
-        </div>
-        <div class="event-row" style="justify-content:flex-start;">
-          <span class="event-time">${startT} – ${endT}</span>
         </div>
       `;
       el.appendChild(card);
@@ -217,11 +206,6 @@ function formatTime(iso) {
   if (!iso) return "–";
   const m = iso.match(/T(\d{2}:\d{2})/);
   return m ? m[1] : iso;
-}
-function escapeHtml(s) {
-  const d = document.createElement("div");
-  d.textContent = s;
-  return d.innerHTML;
 }
 </script>
 </body>
