@@ -1,55 +1,6 @@
 {
-  "generated_at": "2026-12-10T23:04:54.038131+01:00",
+  "generated_at": "2026-12-11T00:05:54.130147+01:00",
   "events": [
-    {
-      "start": "2026-12-10T09:45:00+01:00",
-      "end": "2026-12-10T10:30:00+01:00",
-      "title": "Informationstechnik (TG)",
-      "source": "Webuntis",
-      "busy": true
-    },
-    {
-      "start": "2026-12-10T10:30:00+01:00",
-      "end": "2026-12-10T11:15:00+01:00",
-      "title": "Informationstechnik (TG)",
-      "source": "Webuntis",
-      "busy": true
-    },
-    {
-      "start": "2026-12-10T11:45:00+01:00",
-      "end": "2026-12-10T12:30:00+01:00",
-      "title": "katholische Religion",
-      "source": "Webuntis",
-      "busy": true
-    },
-    {
-      "start": "2026-12-10T12:30:00+01:00",
-      "end": "2026-12-10T13:15:00+01:00",
-      "title": "katholische Religion",
-      "source": "Webuntis",
-      "busy": true
-    },
-    {
-      "start": "2026-12-10T14:15:00+01:00",
-      "end": "2026-12-10T15:00:00+01:00",
-      "title": "[EXAM] Mathematik",
-      "source": "Webuntis",
-      "busy": true
-    },
-    {
-      "start": "2026-12-10T15:00:00+01:00",
-      "end": "2026-12-10T15:45:00+01:00",
-      "title": "[EXAM] Mathematik",
-      "source": "Webuntis",
-      "busy": true
-    },
-    {
-      "start": "2026-12-10T16:00:00+01:00",
-      "end": "2026-12-10T16:45:00+01:00",
-      "title": "[EXAM] Mathematik",
-      "source": "Webuntis",
-      "busy": true
-    },
     {
       "start": "2026-12-11T07:45:00+01:00",
       "end": "2026-12-11T08:30:00+01:00",
