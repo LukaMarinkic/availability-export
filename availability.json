@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T12:17:54.159597+01:00",
+  "generated_at": "2026-12-11T13:18:54.053469+01:00",
   "events": [
     {
       "start": "2026-12-11T07:45:00+01:00",
@@ -256,14 +256,14 @@
     {
       "start": "2026-12-16T14:15:00+01:00",
       "end": "2026-12-16T15:00:00+01:00",
-      "title": "Physik (TG)  mit Labor",
+      "title": "[CANCELLED] Physik (TG)  mit Labor",
       "source": "Webuntis",
       "busy": true
     },
     {
       "start": "2026-12-16T15:00:00+01:00",
       "end": "2026-12-16T15:45:00+01:00",
-      "title": "Physik (TG)  mit Labor",
+      "title": "[CANCELLED] Physik (TG)  mit Labor",
       "source": "Webuntis",
       "busy": true
     },
