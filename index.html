@@ -71,7 +71,6 @@
   }
   .event-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
   .event-time { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1rem; }
-  .event-busy { font-size: 0.9rem; font-weight: 600; }
   .tags { display: flex; gap: 6px; flex-wrap: wrap; }
   .tag { font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.04em; color: #fff; }
   .tag.busy { background: var(--busy); }
@@ -111,7 +110,7 @@
   <div class="empty" id="empty" style="display:none;">Keine Einträge gefunden.</div>
 </main>
 <footer>
-  Automatisch aktualisiert stündlich · Nur Zeit, kein Inhalt
+  Automatisch aktualisiert bei Änderungen · Nur Zeit, kein Inhalt
 </footer>
 
 <script>
@@ -125,7 +124,7 @@ fetch("availability.json")
   .then(r => { if (!r.ok) throw new Error("JSON nicht ladenbar"); return r.json(); })
   .then(data => {
     allEvents = data.events || [];
-    UPDATED.textContent = "Aktualisiert: " + (data.generated_at || "unbekannt");
+    UPDATED.textContent = "Aktualisiert: " + formatUpdated(data.generated_at);
     render("all");
   })
   .catch(err => {
@@ -135,10 +134,37 @@ fetch("availability.json")
     console.error(err);
   });
 
+function localTodayStr() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function mergeDaySlots(events) {
+  const sorted = [...events].sort((a, b) => a.start.localeCompare(b.start));
+  const merged = [];
+  for (const ev of sorted) {
+    const prev = merged[merged.length - 1];
+    if (
+      prev &&
+      prev.busy === ev.busy &&
+      ev.start &&
+      prev.end &&
+      ev.start <= prev.end
+    ) {
+      if (ev.end > prev.end) prev.end = ev.end;
+    } else {
+      merged.push({ start: ev.start, end: ev.end, busy: Boolean(ev.busy) });
+    }
+  }
+  return merged;
+}
+
 function render(filter) {
   LIST.innerHTML = "";
-  const now = new Date();
-  const todayStr = now.toISOString().slice(0, 10);
+  const todayStr = localTodayStr();
 
   const grouped = {};
   allEvents.forEach(ev => {
@@ -149,24 +175,26 @@ function render(filter) {
 
   const days = Object.keys(grouped).sort();
 
-  let shown = 0;
+  let totalShown = 0;
   days.forEach(day => {
-    const dayEvents = grouped[day].sort((a, b) => a.start.localeCompare(b.start));
+    const daySlots = mergeDaySlots(grouped[day]);
     const isToday = day === todayStr;
 
     const el = document.createElement("div");
     el.className = "day-group";
     el.innerHTML = `
       <div class="day-header">
-        <span>${formatDay(day, isToday)}</span>
+        <span>${formatDay(day)}</span>
         ${isToday ? "<span class=\"today-badge\">HEUTE</span>" : ""}
       </div>
     `;
 
-    dayEvents.forEach(ev => {
+    let dayShown = 0;
+    daySlots.forEach(ev => {
       const show = filter === "all" || (filter === "busy" && ev.busy) || (filter === "free" && !ev.busy);
       if (!show) return;
-      shown++;
+      dayShown++;
+      totalShown++;
 
       const card = document.createElement("div");
       card.className = "event-card";
@@ -183,10 +211,10 @@ function render(filter) {
       el.appendChild(card);
     });
 
-    if (shown > 0 || filter !== "all") LIST.appendChild(el);
+    if (dayShown > 0) LIST.appendChild(el);
   });
 
-  EMPTY.style.display = shown === 0 ? "block" : "none";
+  EMPTY.style.display = totalShown === 0 ? "block" : "none";
 
   BTNS.forEach(b => {
     b.classList.toggle("active", b.dataset.filter === filter);
@@ -197,15 +225,28 @@ BTNS.forEach(b => {
   b.addEventListener("click", () => render(b.dataset.filter));
 });
 
-function formatDay(iso, isToday) {
+function formatDay(iso) {
   const d = new Date(iso + "T00:00:00");
   const opts = { weekday: "short", day: "numeric", month: "long" };
   return d.toLocaleDateString("de-DE", opts);
 }
+
 function formatTime(iso) {
   if (!iso) return "–";
   const m = iso.match(/T(\d{2}:\d{2})/);
   return m ? m[1] : iso;
+}
+
+function formatUpdated(iso) {
+  if (!iso) return "unbekannt";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleString("de-DE", {
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
 }
 </script>
 </body>
