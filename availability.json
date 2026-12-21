@@ -1,15 +1,8 @@
 {
-  "generated_at": "2026-12-21T11:31:54.075639+01:00",
+  "generated_at": "2026-12-21T18:38:53.932613+01:00",
   "events": [
     {
-      "start": "2026-12-21T11:45:00+01:00",
-      "end": "2026-12-21T18:15:00+01:00",
-      "title": "[CHANGED] Kein Unterricht",
-      "source": "Webuntis",
-      "busy": true
-    },
-    {
-      "start": "2026-12-21T19:00:00+01:00",
+      "start": "2026-12-21T18:40:00+01:00",
       "end": "2026-12-21T22:00:00+01:00",
       "title": "Frei",
       "source": "Computed",
